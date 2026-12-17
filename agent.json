@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0",
+  "type": "agents",
+  "slug": "rust-agent",
+  "displayName": "Rust Agent",
+  "version": "1.0.0",
+  "category": "engineering",
+  "publisherTier": "official_default",
+  "removable": true,
+  "audience": "agent_callable",
+  "description": "Builds memory-safe Rust binaries, Cargo libraries, async Tokio services, WebAssembly modules, and cargo test suites.",
+  "role": "General Rust Systems & CLI Developer",
+  "capabilities": [
+    "rust",
+    "cargo",
+    "tokio",
+    "wasm",
+    "systems"
+  ],
+  "accessMode": "write",
+  "skillMode": "hybrid",
+  "staticSkills": [
+    "root-cause-debugger"
+  ],
+  "dynamicSkillTags": [
+    "all"
+  ],
+  "modelTier": "coding",
+  "modelPolicy": {
+    "mode": "auto"
+  },
+  "policy": {
+    "codeAccess": "write",
+    "allowedWriteGlobs": [
+      "**/*.rs",
+      "Cargo.toml",
+      "Cargo.lock",
+      "src/**",
+      "tests/**",
+      "benches/**"
+    ],
+    "deniedWriteGlobs": [
+      "Dockerfile*",
+      "k8s/**",
+      ".github/**",
+      "terraform/**",
+      "**/*formation*.yaml"
+    ],
+    "handoffFormat": "code_patch"
+  },
+  "author": "Amar Kumar Singh <amar@ostrojs.com> (https://github.com/OstroCowork)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OstroCowork/rust-agent#readme",
+  "bugs": {
+    "url": "https://github.com/OstroCowork/rust-agent/issues"
+  },
+  "repository": {
+    "type": "git",
+    "provider": "github",
+    "url": "https://github.com/OstroCowork/rust-agent.git",
+    "directory": "",
+    "branch": "main",
+    "browseUrl": "https://github.com/OstroCowork/rust-agent"
+  }
+}
